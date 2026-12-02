@@ -1,0 +1,12 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Board" pageKey="board" wide description="Kanban board of work packages by status for daily production meetings.">
+  <div class="ph"><div><h1>Board</h1><p>For the daily production meeting. Drag a card to another column, or use its status list. Moving a card to Done sets it to 100 %; Awaiting inspection means the work is finished but not yet accepted by class or owner.</p></div></div>
+  <div class="filters">
+    <select aria-label="Trade" data-b="trade"></select><select aria-label="Phase" data-b="phase"></select>
+    <label class="f" style="display:flex;align-items:center;gap:6px;font-weight:500"><input type="checkbox" data-b="hide" checked /> Hide work finished more than 30 days ago</label>
+  </div>
+  <div class="board" data-b="board"></div>
+  <script>import '../../scripts/pages/board';</script>
+</AppShell>

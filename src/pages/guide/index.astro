@@ -1,0 +1,63 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+import { SFI_MAIN, SFI_SUB, PUNCH_CAT } from '../../lib/model';
+---
+<AppShell title="Guide & method" pageKey="guide" description="How to use TealPMS and the methods behind it: critical path, forecasting from a data date, earned value and earned schedule, SFI coding and punch categories.">
+  <div class="ph"><div><h1>Guide &amp; method</h1><p>How to run a ship project in TealPMS, and exactly how each number is calculated.</p></div></div>
+  <article class="card prose">
+    <h2 style="margin-top:0">Quick start</h2>
+    <ol>
+      <li><b>Set-up &amp; data:</b> enter the project and vessel particulars, the working week and holidays, and the contract delivery date. Start from the demo tanker or an empty project.</li>
+      <li><b>Work packages:</b> add the work, each with an SFI code, zone, phase, trade, duration in working days, budget, planned man-hours and its predecessors. Or import a CSV (template on Set-up &amp; data).</li>
+      <li><b>Set the baseline</b> once the plan is agreed (Set-up &amp; data → Baseline). Planned value and schedule variances are measured against it.</li>
+      <li><b>Every week:</b> update % complete on Work packages or the Board, book actual cost and hours in the editor, record inspection results and punch items. Each update stores that week's earned value and actual cost for the S-curve.</li>
+      <li><b>Review</b> the Overview, Schedule, Critical path and Cost &amp; earned value pages; act on the alerts.</li>
+    </ol>
+
+    <h2>Pages</h2>
+    <table><tbody>
+      <tr><td><b>Overview</b></td><td>Progress, forecast delivery, SPI and CPI, the ship coloured by zone, S-curve, critical path, look-ahead, quality.</td></tr>
+      <tr><td><b>Ship by zone</b></td><td>Profile and deck plan; each zone shows earned progress against plan, open punch items and rejected inspections.</td></tr>
+      <tr><td><b>Schedule</b></td><td>Gantt chart grouped by phase, SFI or zone, with baseline, links, critical path, today and contract delivery.</td></tr>
+      <tr><td><b>Critical path</b></td><td>Precedence network with early and late dates and float, and a float table.</td></tr>
+      <tr><td><b>Work packages</b></td><td>The full list with filters, sorting, inline progress and CSV export.</td></tr>
+      <tr><td><b>Board</b></td><td>Status columns for the daily production meeting; drag cards or pick a status.</td></tr>
+      <tr><td><b>Cost &amp; earned value</b></td><td>EVM figures, S-curve, SPI/CPI trend, variance by SFI group and by work package.</td></tr>
+      <tr><td><b>Resources</b></td><td>Weekly man-hours by trade against crew capacity; edit crews.</td></tr>
+      <tr><td><b>Inspections &amp; punch</b></td><td>Class / owner / QA inspections with results, and the punch list with burn-down.</td></tr>
+    </tbody></table>
+
+    <h2>Scheduling: critical path method</h2>
+    <p>Work packages form an activity-on-node network. Time is counted in <b>working days</b> from the project start (the working week and holidays come from Set-up). A package with duration d that starts on day ES occupies days ES … ES + d − 1, and its early finish EF = ES + d. A milestone has d = 0.</p>
+    <div class="formula">FS  (finish-to-start):  ES(succ) ≥ EF(pred) + lag<br>SS  (start-to-start):   ES(succ) ≥ ES(pred) + lag<br>FF  (finish-to-finish): EF(succ) ≥ EF(pred) + lag<br>Forward pass → ES, EF · backward pass from the project finish → LS, LF<br>Total float TF = LS − ES · critical path = packages with TF ≤ 0<br>Free float = room before any successor's early dates move</div>
+    <h3>Forecast from today (the data date)</h3>
+    <ul>
+      <li>Finished work keeps its actual start and finish.</li>
+      <li>Started work keeps its actual start; its <b>remaining duration</b> = duration × (1 − progress), at least one day, counted from today.</li>
+      <li>Work not started cannot start before today or before its predecessors allow.</li>
+    </ul>
+    <p>The forecast delivery is the finish of that network. Compared with the contract date it gives the slip in working days; compared with the baseline it gives the schedule variance. A loop in the links (A after B after A) is reported, and those links are ignored until it is fixed; the editor refuses to create one.</p>
+
+    <h2>Cost: earned value management</h2>
+    <p>Terms follow ANSI/EIA-748 and the PMI Practice Standard for Earned Value Management.</p>
+    <div class="formula">BAC = Σ baseline budget<br>PV  = Σ budget × planned fraction at today (linear over the baseline working days)<br>EV  = Σ budget × physical % complete<br>AC  = Σ actual cost booked<br>SV = EV − PV · SPI = EV ÷ PV · CV = EV − AC · CPI = EV ÷ AC<br>EAC = BAC ÷ CPI · ETC = EAC − AC · VAC = BAC − EAC<br>TCPI = (BAC − EV) ÷ (BAC − AC)</div>
+    <h3>Earned schedule</h3>
+    <p>SPI uses money, so it drifts back to 1.00 as any late project nears completion. Earned schedule (Lipke, 2003) finds the time ES at which the baseline PV equalled today's EV, and compares it with the actual time AT: <span class="mono">SV(t) = ES − AT</span> in working days and <span class="mono">SPI(t) = ES ÷ AT</span>. The duration forecast is the planned duration ÷ SPI(t).</p>
+    <p><b>Limits of the model:</b> planned value is spread linearly over each package. Real work is often front- or back-loaded (for example, purchase orders are paid by milestones), so split large packages to match. % complete should be physical progress agreed with the responsible engineer, not hours spent.</p>
+
+    <h2>Resources</h2>
+    <p>Each package's remaining man-hours, planned hours × (1 − progress), are spread evenly over its remaining forecast working days and summed per trade into six-working-day weeks. Capacity = headcount × hours per day × 6. Weeks above capacity are red: add people, plan overtime, or move non-critical work within its float.</p>
+
+    <h2>SFI coding</h2>
+    <p>The SFI Group System is the classification most shipyards and owners use for ship specifications, costs and documents. TealPMS uses the main groups (first digit) for reports and sub-groups as labels:</p>
+    <table><tbody>{Object.entries(SFI_MAIN).map(([c, n]) => <tr><td class="mono">{c}</td><td><b>{n}</b><br /><span class="muted">{Object.entries(SFI_SUB).filter(([k]) => k[0] === c).map(([k, v]) => `${k} ${v}`).join(' · ')}</span></td></tr>)}</tbody></table>
+
+    <h2>Punch list categories</h2>
+    <table><tbody>{Object.entries(PUNCH_CAT).map(([k, v]) => <tr><td class="mono">{k}</td><td>{v.split(' — ')[1]}</td></tr>)}</tbody></table>
+    <p>Category definitions vary by contract; use the ones agreed with the owner.</p>
+
+    <h2>Your data</h2>
+    <p>The project is saved in this browser's local storage; nothing is sent to a server. Clearing site data or using a private window loses it, so export a backup regularly (Set-up &amp; data). Two browsers or devices keep separate copies. The demo project is regenerated around today's date each week until you edit it. Data saved by the previous version of TealPMS (a generic task tracker) is not read by this version.</p>
+    <p class="fine">TealPMS is a planning aid. Contract dates, acceptance of work and class requirements are decided by the contract, the owner and the class society.</p>
+  </article>
+</AppShell>

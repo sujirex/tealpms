@@ -1,0 +1,13 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Ship by zone" pageKey="ship" description="Progress by ship zone on a profile and deck plan, with each zone's work packages, punch items and inspections.">
+  <div class="ph"><div><h1>Ship by zone</h1><p>Each zone is coloured by its earned progress. A dashed outline flags an open category A punch item or a rejected inspection (red), or work more than 5 points behind plan (amber). Select a zone for its details.</p></div></div>
+  <section class="card"><h2>Profile</h2><div class="shipwrap" data-s="profile"></div></section>
+  <section class="card"><h2>Main deck plan</h2><div class="shipwrap" data-s="plan"></div><div class="ship-legend" data-s="legend"></div></section>
+  <div class="grid g12" style="margin-top:14px">
+    <section class="card"><h2>Zones</h2><div class="tw"><table class="t" data-s="zones"></table></div></section>
+    <section class="card" data-s="detail"></section>
+  </div>
+  <script>import '../../scripts/pages/ship';</script>
+</AppShell>

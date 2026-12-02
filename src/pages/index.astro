@@ -1,0 +1,23 @@
+---
+import AppShell from '../layouts/AppShell.astro';
+---
+<AppShell title="Overview" pageKey="overview" description="TealPMS: ship project management for newbuilds and refits — schedule with critical path, earned value, progress by ship zone, inspections and punch list.">
+  <div class="ph"><div><h1 data-o="title">Overview</h1><p data-o="sub"></p></div>
+    <div class="acts"><a class="btn" href="/schedule/">Schedule</a><a class="btn primary" href="/work/">Update progress</a></div></div>
+  <ul class="alerts" data-o="alerts"></ul>
+  <div class="grid g4" style="margin-top:14px" data-o="kpis"></div>
+  <section class="card" style="margin-top:14px"><div class="ch"><h2>Progress by zone</h2><span class="r"><a class="btn sm" href="/ship/">Ship view</a></span></div><div class="shipwrap" data-o="ship"></div><div class="ship-legend" data-o="shiplegend"></div></section>
+  <div class="grid g21" style="margin-top:14px">
+    <section class="card"><div class="ch"><h2>S-curve <small>planned, earned and actual cost</small></h2><span class="r"><a class="btn sm" href="/cost/">Cost &amp; EV</a></span></div><div data-o="scurve"></div></section>
+    <section class="card"><div class="ch"><h2>Critical path <small>remaining work with no float</small></h2><span class="r"><a class="btn sm" href="/network/">Network</a></span></div><ol class="list" data-o="crit"></ol></section>
+  </div>
+  <div class="grid g2">
+    <section class="card"><h2>Progress by SFI group <small>bar = done, tick = planned today</small></h2><div data-o="sfi"></div></section>
+    <section class="card"><h2>Look-ahead <small>next 14 days</small></h2><ul class="list" data-o="ahead"></ul></section>
+  </div>
+  <div class="grid g2">
+    <section class="card"><div class="ch"><h2>Quality</h2><span class="r"><a class="btn sm" href="/quality/">Inspections &amp; punch</a></span></div><div data-o="quality"></div></section>
+    <section class="card"><h2>Recent activity</h2><ul class="list" data-o="activity"></ul></section>
+  </div>
+  <script>import '../scripts/pages/overview';</script>
+</AppShell>

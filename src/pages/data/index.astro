@@ -1,0 +1,54 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Set-up & data" pageKey="data" description="Project and vessel particulars, working calendar, baseline, import and export, and reset for TealPMS.">
+  <div class="ph"><div><h1>Set-up &amp; data</h1><p>Everything is stored in this browser only. Export a backup before clearing browser data or moving to another device.</p></div></div>
+  <form class="card" data-d="proj" novalidate>
+    <h2>Project</h2>
+    <div class="fgrid">
+      <label class="f wide">Project title<input type="text" name="title" maxlength="100" required /></label>
+      <label class="f">Type<select name="kind"><option>Newbuild</option><option>Conversion</option><option>Refit</option><option>Dry-dock</option></select></label>
+      <label class="f">Yard<input type="text" name="yard" maxlength="80" /></label>
+      <label class="f">Project start<input type="date" name="start" required /></label>
+      <label class="f">Contract delivery<input type="date" name="contractDelivery" required /></label>
+      <label class="f">Working week<select name="workdays"><option value="5">Mon–Fri (5 days)</option><option value="6">Mon–Sat (6 days)</option><option value="7">Every day (7)</option></select></label>
+      <label class="f">Currency<select name="currency"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option><option>NOK</option><option>SGD</option></select></label>
+      <label class="f">Labour rate per man-hour<input type="number" name="rate" min="0" step="1" /></label>
+      <label class="f wide">Holidays (one date per line, yyyy-mm-dd)<textarea name="holidays" rows="3" placeholder="2027-01-26"></textarea></label>
+    </div>
+    <h2 style="margin-top:16px">Vessel</h2>
+    <div class="fgrid">
+      <label class="f">Name<input type="text" name="v.name" maxlength="60" required /></label>
+      <label class="f">Hull no.<input type="text" name="v.hullNo" maxlength="20" /></label>
+      <label class="f wide">Ship type<input type="text" name="v.type" maxlength="100" /></label>
+      <label class="f">Owner<input type="text" name="v.owner" maxlength="80" /></label>
+      <label class="f">Class society<input type="text" name="v.classSociety" maxlength="40" /></label>
+      <label class="f">Flag<input type="text" name="v.flag" maxlength="40" /></label>
+      <label class="f">LOA (m)<input type="number" name="v.loa" min="5" max="500" step="0.1" /></label>
+      <label class="f">Breadth (m)<input type="number" name="v.beam" min="1" max="80" step="0.1" /></label>
+      <label class="f">Depth (m)<input type="number" name="v.depth" min="1" max="50" step="0.1" /></label>
+      <label class="f">Draught (m)<input type="number" name="v.draught" min="0.5" max="30" step="0.1" /></label>
+      <label class="f">Deadweight (t)<input type="number" name="v.dwt" min="0" step="1" /></label>
+      <label class="f">Gross tonnage<input type="number" name="v.gt" min="0" step="1" /></label>
+      <label class="f wide">Main engine<input type="text" name="v.mainEngine" maxlength="120" /></label>
+    </div>
+    <p class="err" data-d="perr" hidden></p>
+    <div style="margin-top:12px"><button type="submit" class="btn primary">Save project</button></div>
+  </form>
+  <section class="card" id="zones"><h2>Zones <small>names and block numbers; positions drive the drawing</small></h2><div class="tw"><table class="t" data-d="zones"></table></div></section>
+  <section class="card" id="baseline"><h2>Baseline</h2><div data-d="base"></div></section>
+  <div class="grid g2">
+    <section class="card"><h2>Export</h2>
+      <p class="muted">Full backup as JSON (project, work packages, baseline, costs, inspections, punch list, crews, history and activity), or the work packages as CSV for a spreadsheet.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" data-d="exp">Export full backup (JSON)</button><a class="btn" href="/work/">Work packages CSV</a><button type="button" class="btn" data-d="tpl">CSV template</button></div></section>
+    <section class="card"><h2>Import</h2>
+      <p class="muted">A full backup replaces everything here. A CSV of work packages adds new codes and updates existing ones (same columns as the template; predecessors like <span class="mono">WP03; WP05 SS+10</span>).</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn">Restore backup (JSON)<input type="file" accept=".json,application/json" data-d="imp" hidden /></label><label class="btn">Import work packages (CSV)<input type="file" accept=".csv,text/csv" data-d="csv" hidden /></label></div>
+      <p class="fine" data-d="impmsg"></p></section>
+  </div>
+  <section class="card"><h2>Start again</h2>
+    <p class="muted">Load the demo tanker (dated around today) or start an empty project with these zones and crews. Both replace the current project; export a backup first if you need it.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-d="demo">Load demo project</button><button type="button" class="btn danger" data-d="empty">Start empty project</button></div></section>
+  <section class="card"><h2>Activity</h2><ul class="list" data-d="act"></ul></section>
+  <script>import '../../scripts/pages/data';</script>
+</AppShell>

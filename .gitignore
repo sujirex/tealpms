@@ -2,6 +2,9 @@
 Thumbs.db
 *.log
 docs/
+node_modules/
+dist/
+.astro/
 
 # Secrets: never commit (added in security review, Nov 2026)
 .env

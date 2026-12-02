@@ -1,0 +1,35 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Inspections & punch" pageKey="quality" description="Class, owner and yard QA inspections and the punch (deficiency) list with categories, due dates and burn-down.">
+  <div class="ph"><div><h1>Inspections &amp; punch</h1><p>Inspections are the hold and witness points agreed with class, owner and flag. The punch list collects the deficiencies they raise. Category A items must be closed before delivery, B items before delivery or by an agreed date, and C items may be closed afterwards.</p></div></div>
+  <div class="grid g4" data-q="kpis"></div>
+  <section class="card" style="margin-top:14px"><h2>Punch burn-down <small>open items each week</small></h2><div data-q="burn"></div></section>
+  <section class="card" id="punch">
+    <div class="ch"><h2>Punch list</h2><span class="r"><select aria-label="Show" data-q="pf"><option value="open">Open</option><option value="all">All</option><option value="closed">Closed</option><option value="overdue">Overdue</option></select><select aria-label="Category" data-q="pc"><option value="">All categories</option><option>A</option><option>B</option><option>C</option></select><button type="button" class="btn sm" data-q="addp" aria-expanded="false">+ Punch item</button></span></div>
+    <form class="card" data-q="pform" hidden style="box-shadow:none;margin-bottom:12px"><div class="fgrid">
+      <label class="f wide">Deficiency<input type="text" name="text" required maxlength="200" /></label>
+      <label class="f">Category<select name="cat"><option value="A">A — before delivery</option><option value="B" selected>B — before delivery / agreed date</option><option value="C">C — may be after delivery</option></select></label>
+      <label class="f">Raised by<select name="raisedBy"><option>Owner</option><option>Class</option><option>Yard QA</option><option>Flag</option></select></label>
+      <label class="f">Zone<select name="zoneId" data-q="zones"></select></label>
+      <label class="f">SFI code<input type="text" name="sfi" value="100" maxlength="4" inputmode="numeric" /></label>
+      <label class="f">Due<input type="date" name="due" required /></label>
+      <label class="f">Owner (responsible)<input type="text" name="owner" value="Production" maxlength="40" /></label>
+    </div><p class="err" data-q="perr" hidden></p><div style="display:flex;gap:8px;margin-top:10px"><button type="submit" class="btn primary">Add punch item</button><button type="button" class="btn" data-q="pcancel">Cancel</button></div></form>
+    <div class="tw"><table class="t" data-q="punch"></table></div>
+  </section>
+  <section class="card" id="inspections">
+    <div class="ch"><h2>Inspections</h2><span class="r"><button type="button" class="btn sm" data-q="addi" aria-expanded="false">+ Inspection</button></span></div>
+    <form class="card" data-q="iform" hidden style="box-shadow:none;margin-bottom:12px"><div class="fgrid">
+      <label class="f wide">Inspection<input type="text" name="title" required maxlength="160" /></label>
+      <label class="f">Date<input type="date" name="date" required /></label>
+      <label class="f">Work package<select name="taskId" data-q="tasks"></select></label>
+      <label class="f">Reference<input type="text" name="ref" maxlength="20" /></label>
+      <fieldset class="f wide" style="border:0;padding:0;margin:0"><legend>Attending</legend>
+        <label><input type="checkbox" name="party" value="Class" checked /> Class</label> <label><input type="checkbox" name="party" value="Owner" checked /> Owner</label> <label><input type="checkbox" name="party" value="Yard QA" /> Yard QA</label> <label><input type="checkbox" name="party" value="Flag" /> Flag</label></fieldset>
+    </div><p class="err" data-q="ierr" hidden></p><div style="display:flex;gap:8px;margin-top:10px"><button type="submit" class="btn primary">Add inspection</button><button type="button" class="btn" data-q="icancel">Cancel</button></div></form>
+    <div class="tw"><table class="t" data-q="insp"></table></div>
+    <p class="fine">Accepting an inspection whose work package is Awaiting inspection moves that package to Done.</p>
+  </section>
+  <script>import '../../scripts/pages/quality';</script>
+</AppShell>

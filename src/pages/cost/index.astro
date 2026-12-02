@@ -1,0 +1,15 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Cost & earned value" pageKey="cost" description="Earned value management for the ship project: S-curve, SPI and CPI, earned schedule, cost forecast and variance by SFI group.">
+  <div class="ph"><div><h1>Cost &amp; earned value</h1><p>Earned value compares three numbers at today's date: what the baseline planned to have done (PV), the budget of what is actually done (EV), and what that work cost (AC). Their ratios say whether the project is behind or over budget, and by how much it will finish over.</p></div></div>
+  <div class="grid g4" data-c="kpis"></div>
+  <section class="card" style="margin-top:14px"><h2>S-curve <small>cumulative, project currency</small></h2><div data-c="scurve"></div></section>
+  <div class="grid g2">
+    <section class="card"><h2>Performance indices over time <small>1.00 = on plan / on budget</small></h2><div data-c="trend"></div></section>
+    <section class="card"><h2>Today's numbers in the formulas</h2><div class="formula" data-c="formula"></div></section>
+  </div>
+  <section class="card"><h2>By SFI group</h2><div class="tw"><table class="t" data-c="sfi"></table></div></section>
+  <section class="card"><h2>Largest cost variances <small>work packages, CV = EV − AC</small></h2><div class="tw"><table class="t" data-c="var"></table></div></section>
+  <script>import '../../scripts/pages/cost';</script>
+</AppShell>

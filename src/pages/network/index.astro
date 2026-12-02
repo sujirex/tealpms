@@ -1,0 +1,18 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Critical path" pageKey="network" wide description="Precedence network diagram with early and late dates, total float and the critical path of the ship project.">
+  <div class="ph"><div><h1>Critical path</h1><p>Activity-on-node network calculated from today. The forward pass gives each package its earliest start and finish, the backward pass its latest; the difference is total float. Packages with zero float form the critical path: any day lost on them moves delivery.</p></div></div>
+  <div class="grid g21">
+    <section class="card"><div class="ch"><h2>Critical chain <small>open work, in order</small></h2></div><div data-n="chain"></div></section>
+    <section class="card"><h2>How to read a node</h2><div data-n="key"></div><p class="fine">TF = LS − ES. Free float is how far a package can slip without delaying any successor's early start. Finished work shows — for float.</p></section>
+  </div>
+  <div class="filters" style="margin-top:14px">
+    <div class="seg"><button type="button" data-n="all" aria-pressed="true">All work</button><button type="button" data-n="crit">Critical only</button></div>
+    <div class="seg"><button type="button" data-n="dates" aria-pressed="true">Dates</button><button type="button" data-n="days">Day numbers</button></div>
+    <span class="legend-row"><span><i class="key-crit"></i>critical (zero float)</span><span class="muted">Links are finish-to-start unless labelled SS / FF; +n = lag in working days</span></span>
+  </div>
+  <div class="net-wrap" data-n="wrap"></div>
+  <section class="card" style="margin-top:14px"><h2>Float table</h2><div class="tw"><table class="t" data-n="table"></table></div></section>
+  <script>import '../../scripts/pages/network';</script>
+</AppShell>

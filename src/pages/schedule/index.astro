@@ -1,0 +1,18 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Schedule" pageKey="schedule" wide description="Gantt chart of the ship project: forecast from today, baseline, critical path, dependencies and contract delivery.">
+  <div class="ph"><div><h1>Schedule</h1><p>Forecast from today: finished work keeps its actual dates, started work needs its remaining duration, and nothing can start before today or before its predecessors allow. Red is the critical path; the grey line under each bar is the baseline.</p></div>
+    <div class="acts"><button class="btn primary" type="button" data-new>+ Work package</button></div></div>
+  <div class="grid g4" data-g="kpis"></div>
+  <div class="filters" style="margin-top:14px">
+    <label class="f">Group by<select data-g="group"><option value="phase">Phase</option><option value="sfi">SFI group</option><option value="zone">Zone</option><option value="none">No grouping</option></select></label>
+    <label class="f">Scale<div class="seg" data-g="scale"><button type="button" data-v="14">Weeks</button><button type="button" data-v="5" aria-pressed="true">Months</button><button type="button" data-v="2.2">Quarters</button></div></label>
+    <label class="f">Show<div class="seg"><button type="button" data-g="base" aria-pressed="true">Baseline</button><button type="button" data-g="links" aria-pressed="true">Links</button><button type="button" data-g="crit" aria-pressed="false">Critical only</button></div></label>
+    <span class="grow"></span>
+    <span class="legend-row"><span><i class="key-bar"></i>forecast (filled = done)</span><span><i class="key-crit"></i>critical</span><span><i class="key-base"></i>baseline</span></span>
+  </div>
+  <div class="gantt" data-g="chart"><div data-g="left"></div><div class="g-scroll" data-g="scroll"></div></div>
+  <p class="fine">Hover a bar for dates and float; click it to edit. Durations are in working days ({' '}<span data-g="cal"></span>).</p>
+  <script>import '../../scripts/pages/schedule';</script>
+</AppShell>

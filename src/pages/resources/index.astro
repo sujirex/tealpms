@@ -1,0 +1,11 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Resources" pageKey="resources" description="Labour loading by trade against crew capacity for the coming weeks of the ship project.">
+  <div class="ph"><div><h1>Resources</h1><p>Remaining man-hours of each work package are spread evenly over its forecast working days and added up by trade, in six-working-day weeks from today. The dashed line is crew capacity; red bars are weeks where planned work exceeds it, so either the crew grows, overtime is planned, or the work moves into its float.</p></div>
+    <div class="acts"><label class="f">Weeks ahead<select data-r="weeks"><option>12</option><option selected>16</option><option>26</option></select></label></div></div>
+  <div class="grid g3" data-r="charts"></div>
+  <section class="card" style="margin-top:14px"><h2>Trades</h2><div class="tw"><table class="t" data-r="table"></table></div></section>
+  <section class="card"><h2>Crews <small>edit headcount and hours per day</small></h2><div class="tw"><table class="t" data-r="crews"></table></div><p class="fine">Capacity per week = headcount × hours per day × 6 working days.</p></section>
+  <script>import '../../scripts/pages/resources';</script>
+</AppShell>
